@@ -25,6 +25,9 @@ public class Mail {
     @Column(nullable = true)
     private String userId;
 
+    @Column(unique = true)
+    private String sesMessageId;
+
     private String receiverId;
 
     private String ccId;

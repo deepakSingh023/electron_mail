@@ -1,14 +1,16 @@
 package com.example.mail.controller;
 
 
-import com.example.mail.dto.PublicKey;
-import com.example.mail.dto.SendMail;
+import com.example.mail.dto.*;
 import com.example.mail.service.MailService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 @RequiredArgsConstructor
@@ -44,7 +46,13 @@ public class MailController {
     }
 
     @GetMapping("/get_mails")
-    public ResponseEntity<> getMails(){
+    public ResponseEntity<EmailPageResponse> getMails(
+            Authentication authentication,
+            @RequestBody EmailCursor cursor
+            ){
 
+        EmailPageResponse emailResponseList = mailService.getEmails(authentication.getName(),cursor);
+
+        return ResponseEntity.ok(emailResponseList);
     }
 }

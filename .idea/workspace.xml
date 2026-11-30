@@ -5,11 +5,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="876efbde-6a3a-4365-8687-065d58b970d1" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/Config/SodiumConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/ExternalEmailEncryptionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/Config/R2Config.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/AttachmentController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/EmailCursor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/EmailPageResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/EmailResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/PresignedUploadRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/PresignedUploadResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/exception_handling/exception/EmailSendingLimitReached.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/AttachmentUploadService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mail/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mail/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/MailController.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/MailController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/exception_handling/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/exception_handling/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/MailRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/MailRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesInboundNotificationServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesInboundNotificationServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,10 +37,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Exception" />
         <option value="Interface" />
-        <option value="Record" />
+        <option value="Exception" />
         <option value="Class" />
+        <option value="Record" />
       </list>
     </option>
   </component>
@@ -50,61 +68,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.8291952066964986E-11" />
-      <entry key="MS500" value="0.007119543596755653" />
-      <entry key="S2" value="0.3027959456047327" />
-      <entry key="S5" value="0.9622523946562794" />
-      <entry key="S10" value="1.9397355203695341" />
-      <entry key="S30" value="3.6886130290214614" />
-      <entry key="S60" value="6.830777847363616" />
-      <entry key="M2" value="16.154262883070196" />
-      <entry key="M5" value="33.04555703896677" />
-      <entry key="M10" value="43.174508546817265" />
-      <entry key="M15" value="47.51147294800058" />
-      <entry key="M30" value="52.64011709514864" />
-      <entry key="H1" value="55.625950668221925" />
-      <entry key="H2" value="57.25782316958822" />
-      <entry key="H4" value="58.1141669039497" />
-      <entry key="D1" value="58.85022524467542" />
-      <entry key="W1" value="58.978550101242" />
+      <entry key="MS100" value="1.0000048620629398" />
+      <entry key="MS500" value="1.0865699718201833" />
+      <entry key="S2" value="1.57072674596462" />
+      <entry key="S5" value="2.050376572924039" />
+      <entry key="S10" value="2.540647594729239" />
+      <entry key="S30" value="3.3342539261367787" />
+      <entry key="S60" value="3.9531201755979932" />
+      <entry key="M2" value="4.928123014352828" />
+      <entry key="M5" value="8.135372252305363" />
+      <entry key="M10" value="21.22417456338936" />
+      <entry key="M15" value="39.58752646621176" />
+      <entry key="M30" value="93.97863829914114" />
+      <entry key="H1" value="166.9934391341777" />
+      <entry key="H2" value="234.60301738978004" />
+      <entry key="H4" value="282.47027768191384" />
+      <entry key="D1" value="332.61309771120597" />
+      <entry key="W1" value="342.34278262835034" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000267889952883" />
-      <entry key="S2" value="1.0719430932079852" />
-      <entry key="S5" value="1.3489760660326153" />
-      <entry key="S10" value="1.5907419623089383" />
-      <entry key="S30" value="1.8390720867961785" />
-      <entry key="S60" value="1.9160087925527944" />
-      <entry key="M2" value="1.957345241690187" />
-      <entry key="M5" value="2.0905671125124474" />
-      <entry key="M10" value="2.79585472484355" />
-      <entry key="M15" value="3.565991778497759" />
-      <entry key="M30" value="5.067959120148878" />
-      <entry key="H1" value="6.290969659768273" />
-      <entry key="H2" value="7.0741558885653015" />
-      <entry key="H4" value="7.517721862915787" />
-      <entry key="D1" value="7.916791968271139" />
-      <entry key="W1" value="7.988041970708053" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="9.467401430827746E-216" />
+      <entry key="S5" value="9.783626986815773E-87" />
+      <entry key="S10" value="9.948374749443688E-44" />
+      <entry key="S30" value="6.582011440550277E-15" />
+      <entry key="S60" value="1.7417048810150359E-7" />
+      <entry key="M2" value="0.0012596147844037566" />
+      <entry key="M5" value="0.4174139037907631" />
+      <entry key="M10" value="4.346626744337916" />
+      <entry key="M15" value="10.49447655880879" />
+      <entry key="M30" value="27.006957453395323" />
+      <entry key="H1" value="45.025846057601186" />
+      <entry key="H2" value="59.30751155615009" />
+      <entry key="H4" value="68.62592545769465" />
+      <entry key="D1" value="77.93497473034424" />
+      <entry key="W1" value="79.700434989833" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="8.643218132003342E-6" />
-      <entry key="MS500" value="0.0988064630898726" />
-      <entry key="S2" value="0.8293623964520511" />
-      <entry key="S5" value="1.980867189292293" />
-      <entry key="S10" value="3.3196306166918634" />
-      <entry key="S30" value="5.437184565878533" />
-      <entry key="S60" value="8.696756778340697" />
-      <entry key="M2" value="18.08380985484731" />
-      <entry key="M5" value="35.12267538656529" />
-      <entry key="M10" value="45.960508912760055" />
-      <entry key="M15" value="51.06876232507953" />
-      <entry key="M30" value="57.70167096288941" />
-      <entry key="H1" value="61.91288405836352" />
-      <entry key="H2" value="64.32969406194518" />
-      <entry key="H4" value="65.63067068628455" />
-      <entry key="D1" value="66.76680286396963" />
-      <entry key="W1" value="66.96656116151127" />
+      <entry key="MS100" value="0.8705545399874115" />
+      <entry key="MS500" value="1.0558136168768977" />
+      <entry key="S2" value="1.5581029225398506" />
+      <entry key="S5" value="2.0434290197640035" />
+      <entry key="S10" value="2.5363414894824" />
+      <entry key="S30" value="3.332445563637877" />
+      <entry key="S60" value="3.952071622758041" />
+      <entry key="M2" value="4.928706038053307" />
+      <entry key="M5" value="8.549423778037747" />
+      <entry key="M10" value="25.553928842001692" />
+      <entry key="M15" value="50.054839395495485" />
+      <entry key="M30" value="120.95080199384756" />
+      <entry key="H1" value="211.99037411851054" />
+      <entry key="H2" value="293.89150983750807" />
+      <entry key="H4" value="351.085202223082" />
+      <entry key="D1" value="410.54599018519156" />
+      <entry key="W1" value="422.042913405059" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -122,6 +140,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.MailApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
@@ -133,9 +152,17 @@
     "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/mail" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>

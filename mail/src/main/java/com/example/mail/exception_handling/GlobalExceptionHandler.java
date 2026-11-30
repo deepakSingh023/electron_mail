@@ -2,6 +2,7 @@ package com.example.mail.exception_handling;
 
 
 import com.example.mail.dto.ExceptionMessage;
+import com.example.mail.exception_handling.exception.EmailSendingLimitReached;
 import com.example.mail.exception_handling.exception.UserAlreadyExist;
 import com.example.mail.exception_handling.exception.UserDoesntExist;
 import com.example.mail.exception_handling.exception.WrongPassword;
@@ -54,6 +55,20 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(exceptionMessage);
+
+    }
+
+    @ExceptionHandler(EmailSendingLimitReached.class)
+    public ResponseEntity<ExceptionMessage> limitOfSendingEmailReached(EmailSendingLimitReached ex){
+
+        ExceptionMessage exceptionMessage = new ExceptionMessage(
+                "429 Too many requests",
+                "The limit of daily email reached",
+                ex.getMessage(),
+                Instant.now().toString()
+        );
+
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(exceptionMessage);
 
     }
 }
