@@ -20,7 +20,7 @@ public class MailServiceImpl implements MailService {
 
     private final UserRepository userRepository;
     private final MailRepository mailRepository;
-    private final SmtpMailService smtpMailService;
+    private final SesOutboundMailService sesOutboundMailService;
 
     @Override
     public void sendMail(SendMail data, String senderId) {
@@ -58,7 +58,7 @@ public class MailServiceImpl implements MailService {
 
 
         if (externalTo || externalCc) {
-            smtpMailService.send(
+            sesOutboundMailService.send(
                     data,
                     senderId,
                     externalTo,

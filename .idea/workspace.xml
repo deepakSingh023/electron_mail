@@ -5,15 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="876efbde-6a3a-4365-8687-065d58b970d1" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/SesInboundController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/SesReceiptNotification.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/SnsNotification.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesInboundNotificationService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesInboundNotificationServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/test/java/com/example/mail/MailServiceImplTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mail/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/MailController.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/MailController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesInboundNotificationServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesInboundNotificationServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SmtpMailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesOutboundMailService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/test/java/com/example/mail/MailServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/test/java/com/example/mail/MailServiceImplTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,6 +49,65 @@
       </MavenGeneralSettings>
     </option>
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.0154131491885782E-291" />
+      <entry key="MS500" value="7.37932100148035E-59" />
+      <entry key="S2" value="3.966372271500916E-15" />
+      <entry key="S5" value="2.5536533439291774E-6" />
+      <entry key="S10" value="0.0022486272801927765" />
+      <entry key="S30" value="0.21499181845784504" />
+      <entry key="S60" value="0.7297606938385869" />
+      <entry key="M2" value="1.4273438721098615" />
+      <entry key="M5" value="2.205833259706703" />
+      <entry key="M10" value="2.5676450114121843" />
+      <entry key="M15" value="2.7032061967837038" />
+      <entry key="M30" value="2.8471276835647177" />
+      <entry key="H1" value="2.922406336764553" />
+      <entry key="H2" value="2.960908801522715" />
+      <entry key="H4" value="2.9803801749768533" />
+      <entry key="D1" value="2.996719665724955" />
+      <entry key="W1" value="2.9995311263080096" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000567415237527" />
+      <entry key="S2" value="1.132886131556876" />
+      <entry key="S5" value="1.675530949383588" />
+      <entry key="S10" value="2.278070662977341" />
+      <entry key="S30" value="3.6826753192903787" />
+      <entry key="S60" value="4.568687065171101" />
+      <entry key="M2" value="5.196574602750032" />
+      <entry key="M5" value="5.654376944381544" />
+      <entry key="M10" value="5.822845886030641" />
+      <entry key="M15" value="5.880908609598453" />
+      <entry key="M30" value="5.939953934546508" />
+      <entry key="H1" value="5.969850727688733" />
+      <entry key="H2" value="5.984893659392341" />
+      <entry key="H4" value="5.9924388854395145" />
+      <entry key="D1" value="5.998738709327508" />
+      <entry key="W1" value="5.999819788538986" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="7.059864403718795E-5" />
+      <entry key="MS500" value="0.14785603803438357" />
+      <entry key="S2" value="0.6948962733833784" />
+      <entry key="S5" value="1.2731635006237094" />
+      <entry key="S10" value="1.9163851113296841" />
+      <entry key="S30" value="3.6615081135744307" />
+      <entry key="S60" value="5.141754238813686" />
+      <entry key="M2" value="6.529576785963166" />
+      <entry key="M5" value="7.817013750419355" />
+      <entry key="M10" value="8.367775946721391" />
+      <entry key="M15" value="8.568704111299313" />
+      <entry key="M30" value="8.779237290488561" />
+      <entry key="H1" value="8.888299116190337" />
+      <entry key="H2" value="8.943814406250203" />
+      <entry key="H4" value="8.971822745857878" />
+      <entry key="D1" value="8.995292003491267" />
+      <entry key="W1" value="8.999327139646375" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6,
   &quot;fromUser&quot;: false
@@ -61,28 +117,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/deepak-singh/electron_mail&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/deepak-singh/electron_mail",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>

@@ -4,6 +4,11 @@ import com.example.mail.dto.ParsedInboundEmail;
 import com.example.mail.dto.SesReceiptNotification;
 import com.example.mail.dto.SnsNotification;
 
+import com.example.mail.entity.Mail;
+import com.example.mail.entity.User;
+import com.example.mail.exception_handling.exception.UserDoesntExist;
+import com.example.mail.repository.MailRepository;
+import com.example.mail.repository.UserRepository;
 import software.amazon.awssdk.thirdparty.jackson.core.JsonProcessingException;
 import tools.jackson.databind.ObjectMapper;
 import jakarta.mail.MessagingException;
@@ -16,6 +21,7 @@ import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
 import java.util.Properties;
 
@@ -27,6 +33,8 @@ public class SesInboundNotificationServiceImpl
     private final ObjectMapper objectMapper;
     private final S3Client s3Client;
     private final MimeEmailParser mimeEmailParser;
+    private final UserRepository userRepository;
+    private final MailRepository mailRepository;
 
     @Override
     public void handle(SnsNotification notification) {
@@ -64,6 +72,7 @@ public class SesInboundNotificationServiceImpl
 
             ParsedInboundEmail parsed = mimeEmailParser.parse(message);
 
+
             String sender = parsed.senderEmail();
             String subject = parsed.subject();
             String textBody = parsed.textBody();
@@ -71,6 +80,35 @@ public class SesInboundNotificationServiceImpl
 
             List<ParsedInboundEmail.ParsedAttachment> attachments =
                     parsed.attachments();
+
+
+            String recipientEmail = sesNotification.receipt()
+                    .recipients()
+                    .stream()
+                    .findFirst()
+                    .orElseThrow(() ->
+                            new IllegalArgumentException(
+                                    "No recipient in SES notification"
+                            ));
+
+            User receiver = userRepository.findByEmail(recipientEmail)
+                    .orElseThrow(() ->
+                            new UserDoesntExist(
+                                    "ElectronMail recipient not found"
+                            ));
+
+            Mail mail = Mail.builder()
+                    .userId(null) // External sender has no ElectronMail user ID
+                    .user_mail(sender)
+                    .receiverId(receiver.getId())
+                    .receiver_mail(receiver.getEmail())
+                    .subject(subject)
+                    .content(textBody)
+                    .attachment(List.of()) // Populate after storing attachments
+                    .created_at(Instant.now())
+                    .build();
+
+            mailRepository.save(mail);
 
         }catch (MessagingException | IOException e) {
             throw new IllegalStateException(

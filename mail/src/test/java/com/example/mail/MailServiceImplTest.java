@@ -7,7 +7,7 @@ import com.example.mail.entity.User;
 import com.example.mail.repository.MailRepository;
 import com.example.mail.repository.UserRepository;
 import com.example.mail.service.MailServiceImpl;
-import com.example.mail.service.SmtpMailService;
+import com.example.mail.service.SesOutboundMailService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -31,7 +31,7 @@ public class MailServiceImplTest {
     private MailRepository mailRepository;
 
     @Mock
-    private SmtpMailService smtpMailService;
+    private SesOutboundMailService sesOutboundMailService;
 
     @InjectMocks
     private MailServiceImpl mailService;
@@ -61,7 +61,7 @@ public class MailServiceImplTest {
 
         verify(mailRepository).save(any(Mail.class));
 
-        verify(smtpMailService).send(
+        verify(sesOutboundMailService).send(
                 data,
                 "sender-1",
                 true,
