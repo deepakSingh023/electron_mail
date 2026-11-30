@@ -3,13 +3,11 @@ package com.example.mail.service;
 import com.example.mail.dto.ParsedInboundEmail;
 import com.example.mail.dto.SesReceiptNotification;
 import com.example.mail.dto.SnsNotification;
-
 import com.example.mail.entity.Mail;
 import com.example.mail.entity.User;
 import com.example.mail.exception_handling.exception.UserDoesntExist;
 import com.example.mail.repository.MailRepository;
 import com.example.mail.repository.UserRepository;
-import software.amazon.awssdk.thirdparty.jackson.core.JsonProcessingException;
 import tools.jackson.databind.ObjectMapper;
 import jakarta.mail.MessagingException;
 import jakarta.mail.Session;
@@ -27,7 +25,7 @@ import java.util.Properties;
 
 @Service
 @RequiredArgsConstructor
-public class SesInboundNotificationServiceImpl
+public class  SesInboundNotificationServiceImpl
         implements SesInboundNotificationService {
 
     private final ObjectMapper objectMapper;
@@ -35,6 +33,7 @@ public class SesInboundNotificationServiceImpl
     private final MimeEmailParser mimeEmailParser;
     private final UserRepository userRepository;
     private final MailRepository mailRepository;
+    private final ExternalEmailEncryptionService encryptionService;
 
     @Override
     public void handle(SnsNotification notification) {
@@ -70,18 +69,12 @@ public class SesInboundNotificationServiceImpl
                     new ByteArrayInputStream(rawEmail)
             );
 
+            // Parse incoming email
             ParsedInboundEmail parsed = mimeEmailParser.parse(message);
 
-
             String sender = parsed.senderEmail();
-            String subject = parsed.subject();
-            String textBody = parsed.textBody();
-            String htmlBody = parsed.htmlBody();
 
-            List<ParsedInboundEmail.ParsedAttachment> attachments =
-                    parsed.attachments();
-
-
+            // Find recipient
             String recipientEmail = sesNotification.receipt()
                     .recipients()
                     .stream()
@@ -97,20 +90,30 @@ public class SesInboundNotificationServiceImpl
                                     "ElectronMail recipient not found"
                             ));
 
+            // Serialize complete email
+            byte[] emailPayload = objectMapper.writeValueAsBytes(parsed);
+
+            // Encrypt using recipient's public key
+            String encryptedPayload = encryptionService.encrypt(
+                    emailPayload,
+                    receiver.getPublic_key()
+            );
+
+            // Save encrypted email
             Mail mail = Mail.builder()
-                    .userId(null) // External sender has no ElectronMail user ID
+                    .userId(null)
                     .user_mail(sender)
                     .receiverId(receiver.getId())
                     .receiver_mail(receiver.getEmail())
-                    .subject(subject)
-                    .content(textBody)
-                    .attachment(List.of()) // Populate after storing attachments
+                    .subject("[Encrypted external email]")
+                    .content(encryptedPayload)
+                    .attachment(List.of())
                     .created_at(Instant.now())
                     .build();
 
             mailRepository.save(mail);
 
-        }catch (MessagingException | IOException e) {
+        } catch (MessagingException | IOException e) {
             throw new IllegalStateException(
                     "Failed to process inbound email", e
             );
