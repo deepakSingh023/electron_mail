@@ -5,29 +5,37 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="876efbde-6a3a-4365-8687-065d58b970d1" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mail/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/Config/R2Config.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/AttachmentController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/EmailCursor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/EmailPageResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/EmailResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/PresignedUploadRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/PresignedUploadResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/exception_handling/exception/EmailSendingLimitReached.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/AttachmentUploadService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/SesEventController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/entity/MailDelivery.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/entity/RecipientRestriction.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/entity/SesEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/entity/UserAbuseProfile.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/entity/UserSendingRestriction.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/enums/DeliveryStatus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/enums/RecipientType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/enums/RestrictionReason.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/enums/RestrictionType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/enums/UserRestrictionReason.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/enums/UserRestrictionType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/exception_handling/exception/MailDoesntExist.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/MailDeliveryRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/RecipientRestrictionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/SesEventRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/UserAbuseProfileRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/UserSendingRestrictionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/AbuseEvaluationService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesEventProcessingService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/util/SnsSignatureVerifier.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mail/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mail/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mail/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mail/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/MailController.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/controller/MailController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/exception_handling/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/exception_handling/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/SnsNotification.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/dto/SnsNotification.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/entity/Mail.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/entity/Mail.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/MailRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/MailRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/repository/UserRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/MailServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesInboundNotificationServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesInboundNotificationServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mail/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesOutboundMailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/mail/src/main/java/com/example/mail/service/SesOutboundMailService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,10 +45,11 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
-        <option value="Exception" />
-        <option value="Class" />
         <option value="Record" />
+        <option value="Exception" />
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -68,61 +77,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000048620629398" />
-      <entry key="MS500" value="1.0865699718201833" />
-      <entry key="S2" value="1.57072674596462" />
-      <entry key="S5" value="2.050376572924039" />
-      <entry key="S10" value="2.540647594729239" />
-      <entry key="S30" value="3.3342539261367787" />
-      <entry key="S60" value="3.9531201755979932" />
-      <entry key="M2" value="4.928123014352828" />
-      <entry key="M5" value="8.135372252305363" />
-      <entry key="M10" value="21.22417456338936" />
-      <entry key="M15" value="39.58752646621176" />
-      <entry key="M30" value="93.97863829914114" />
-      <entry key="H1" value="166.9934391341777" />
-      <entry key="H2" value="234.60301738978004" />
-      <entry key="H4" value="282.47027768191384" />
-      <entry key="D1" value="332.61309771120597" />
-      <entry key="W1" value="342.34278262835034" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000975015233" />
+      <entry key="S2" value="1.017670663235404" />
+      <entry key="S5" value="1.199022026781004" />
+      <entry key="S10" value="1.4461645220625754" />
+      <entry key="S30" value="1.7998475683039912" />
+      <entry key="S60" value="2.064375547382149" />
+      <entry key="M2" value="2.404128731533138" />
+      <entry key="M5" value="2.949806835655597" />
+      <entry key="M10" value="3.3427905493018124" />
+      <entry key="M15" value="3.5241537079495666" />
+      <entry key="M30" value="3.934210726721112" />
+      <entry key="H1" value="11.921503360015029" />
+      <entry key="H2" value="61.20333636973124" />
+      <entry key="H4" value="160.9862947007314" />
+      <entry key="D1" value="373.3527249596671" />
+      <entry key="W1" value="432.28445589704626" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="9.467401430827746E-216" />
-      <entry key="S5" value="9.783626986815773E-87" />
-      <entry key="S10" value="9.948374749443688E-44" />
-      <entry key="S30" value="6.582011440550277E-15" />
-      <entry key="S60" value="1.7417048810150359E-7" />
-      <entry key="M2" value="0.0012596147844037566" />
-      <entry key="M5" value="0.4174139037907631" />
-      <entry key="M10" value="4.346626744337916" />
-      <entry key="M15" value="10.49447655880879" />
-      <entry key="M30" value="27.006957453395323" />
-      <entry key="H1" value="45.025846057601186" />
-      <entry key="H2" value="59.30751155615009" />
-      <entry key="H4" value="68.62592545769465" />
-      <entry key="D1" value="77.93497473034424" />
-      <entry key="W1" value="79.700434989833" />
+      <entry key="S2" value="9.073130723957905E-89" />
+      <entry key="S5" value="6.068800585555918E-36" />
+      <entry key="S10" value="2.4634935732727047E-18" />
+      <entry key="S30" value="1.3505701429505793E-6" />
+      <entry key="S60" value="0.0011621403284244893" />
+      <entry key="M2" value="0.034090179354536836" />
+      <entry key="M5" value="0.2588521129955999" />
+      <entry key="M10" value="0.5087754560580054" />
+      <entry key="M15" value="0.6374824964404002" />
+      <entry key="M30" value="0.9148591965698981" />
+      <entry key="H1" value="4.602736377819692" />
+      <entry key="H2" value="23.452812931553588" />
+      <entry key="H4" value="57.635582997826845" />
+      <entry key="D1" value="124.82768750863887" />
+      <entry key="W1" value="142.762760171138" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8705545399874115" />
-      <entry key="MS500" value="1.0558136168768977" />
-      <entry key="S2" value="1.5581029225398506" />
-      <entry key="S5" value="2.0434290197640035" />
-      <entry key="S10" value="2.5363414894824" />
-      <entry key="S30" value="3.332445563637877" />
-      <entry key="S60" value="3.952071622758041" />
-      <entry key="M2" value="4.928706038053307" />
-      <entry key="M5" value="8.549423778037747" />
-      <entry key="M10" value="25.553928842001692" />
-      <entry key="M15" value="50.054839395495485" />
-      <entry key="M30" value="120.95080199384756" />
-      <entry key="H1" value="211.99037411851054" />
-      <entry key="H2" value="293.89150983750807" />
-      <entry key="H4" value="351.085202223082" />
-      <entry key="D1" value="410.54599018519156" />
-      <entry key="W1" value="422.042913405059" />
+      <entry key="MS100" value="0.05111887865986132" />
+      <entry key="MS500" value="0.5517168886483595" />
+      <entry key="S2" value="0.8735273585247828" />
+      <entry key="S5" value="1.110923088400129" />
+      <entry key="S10" value="1.381427235196221" />
+      <entry key="S30" value="1.7681167347548954" />
+      <entry key="S60" value="2.0457164362448252" />
+      <entry key="M2" value="2.4255504975986035" />
+      <entry key="M5" value="3.201423053526029" />
+      <entry key="M10" value="3.8470670029704666" />
+      <entry key="M15" value="4.158355609851771" />
+      <entry key="M30" value="4.847127213494374" />
+      <entry key="H1" value="16.52111778363424" />
+      <entry key="H2" value="84.64896407522671" />
+      <entry key="H4" value="218.61312461279607" />
+      <entry key="D1" value="498.17724931161615" />
+      <entry key="W1" value="575.0466989483548" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -134,30 +143,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.MailApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/deepak-singh/electron_mail",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.MailApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/deepak-singh/electron_mail&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/mail" />

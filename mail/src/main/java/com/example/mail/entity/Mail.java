@@ -26,7 +26,10 @@ public class Mail {
     private String userId;
 
     @Column(unique = true)
-    private String sesMessageId;
+    private String sesInboundMessageId;
+
+    @Column(unique = true)
+    private String sesOutboundMessageId;
 
     private String receiverId;
 

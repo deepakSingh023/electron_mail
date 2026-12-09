@@ -5,6 +5,7 @@ import com.example.mail.dto.*;
 import com.example.mail.entity.Mail;
 import com.example.mail.entity.User;
 import com.example.mail.exception_handling.exception.EmailSendingLimitReached;
+import com.example.mail.exception_handling.exception.MailDoesntExist;
 import com.example.mail.exception_handling.exception.UserDoesntExist;
 import com.example.mail.repository.MailRepository;
 import com.example.mail.repository.UserRepository;
@@ -53,9 +54,16 @@ public class MailServiceImpl implements MailService {
         }
 
         User receiver = findInternalUser(data.recipientEmail());
+
         User ccUser = data.ccMail() == null || data.ccMail().isBlank()
                 ? null
                 : findInternalUser(data.ccMail());
+
+        boolean externalTo = receiver == null;
+
+        boolean externalCc = data.ccMail() != null
+                && !data.ccMail().isBlank()
+                && ccUser == null;
 
         Mail mail = Mail.builder()
                 .userId(sender.getId())
@@ -67,23 +75,15 @@ public class MailServiceImpl implements MailService {
                 .subject(data.subject())
                 .content(data.content())
                 .attachment(data.attachmentIds())
-                .created_at(Instant.now())
+                .created_at(now)
                 .build();
 
-        mailRepository.save(mail);
-
-
-        boolean externalTo = receiver == null;
-
-        boolean externalCc = data.ccMail() != null
-                && !data.ccMail().isBlank()
-                && ccUser == null;
-
+        Mail savedMail = mailRepository.save(mail);
 
         if (externalTo || externalCc) {
             sesOutboundMailService.send(
+                    savedMail,
                     data,
-                    senderId,
                     externalTo,
                     externalCc
             );
@@ -156,6 +156,97 @@ public class MailServiceImpl implements MailService {
                 nextCursor,
                 hasMore
         );
+    }
+
+    @Override
+    public EmailPageResponse getSendMail(String userId , EmailCursor emailCursor){
+
+        List<Mail> mails;
+
+        if(emailCursor == null){
+            mails =  mailRepository.getSendEmails(userId);
+        }else{
+            mails = mailRepository.get10MailByCursor(userId,emailCursor.id(),emailCursor.createdAt());
+        }
+
+        boolean hasMore = mails.size() > 10;
+
+        if (hasMore) {
+            mails = new ArrayList<>(mails.subList(0, 10));
+        }
+
+        List<EmailResponse> response = mails.stream()
+                .map(this::mapToEmailResponse)
+                .toList();
+
+        EmailCursor nextCursor = null;
+
+        if (!mails.isEmpty()) {
+            Mail lastEmail = mails.get(mails.size() - 1);
+
+            nextCursor = new EmailCursor(
+                    lastEmail.getCreated_at(),
+                    lastEmail.getId()
+            );
+        }
+
+        return new EmailPageResponse(
+                response,
+                nextCursor,
+                hasMore
+        );
+    }
+
+    @Override
+    public EmailPageResponse getCcMail(String userId , EmailCursor emailCursor){
+
+        List<Mail> mails;
+
+        if(emailCursor == null){
+            mails =  mailRepository.getCcEmails(userId);
+        }else{
+            mails = mailRepository.get10CcMailByCursor(userId,emailCursor.id(),emailCursor.createdAt());
+        }
+
+        boolean hasMore = mails.size() > 10;
+
+        if (hasMore) {
+            mails = new ArrayList<>(mails.subList(0, 10));
+        }
+
+        List<EmailResponse> response = mails.stream()
+                .map(this::mapToEmailResponse)
+                .toList();
+
+        EmailCursor nextCursor = null;
+
+        if (!mails.isEmpty()) {
+            Mail lastEmail = mails.get(mails.size() - 1);
+
+            nextCursor = new EmailCursor(
+                    lastEmail.getCreated_at(),
+                    lastEmail.getId()
+            );
+        }
+
+        return new EmailPageResponse(
+                response,
+                nextCursor,
+                hasMore
+        );
+
+    }
+
+
+    @Override
+    public EmailResponse getSingleMail(String mailId, String userId) {
+
+        Mail mail = mailRepository.findAccessibleMail(mailId, userId)
+                .orElseThrow(() ->
+                        new MailDoesntExist("Mail not found")
+                );
+
+        return mapToEmailResponse(mail);
     }
 
     private EmailResponse mapToEmailResponse(Mail mail) {

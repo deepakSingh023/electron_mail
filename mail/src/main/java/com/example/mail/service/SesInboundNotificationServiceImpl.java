@@ -100,7 +100,7 @@ public class SesInboundNotificationServiceImpl
             }
 
             // 5. Idempotency check
-            if (mailRepository.existsBySesMessageId(sesMessageId)) {
+            if (mailRepository.existsBySesInboundMessageId(sesMessageId)) {
                 return;
             }
 
@@ -163,7 +163,7 @@ public class SesInboundNotificationServiceImpl
                     .subject("[Encrypted external email]")
                     .content(encryptedPayload)
                     .attachment(List.of())
-                    .sesMessageId(sesMessageId)
+                    .sesInboundMessageId(sesMessageId)
                     .created_at(Instant.now())
                     .build();
 
