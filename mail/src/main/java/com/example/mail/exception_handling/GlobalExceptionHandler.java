@@ -2,16 +2,14 @@ package com.example.mail.exception_handling;
 
 
 import com.example.mail.dto.ExceptionMessage;
-import com.example.mail.exception_handling.exception.EmailSendingLimitReached;
-import com.example.mail.exception_handling.exception.UserAlreadyExist;
-import com.example.mail.exception_handling.exception.UserDoesntExist;
-import com.example.mail.exception_handling.exception.WrongPassword;
+import com.example.mail.exception_handling.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
+import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -70,5 +68,12 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(exceptionMessage);
 
+    }
+
+    @ExceptionHandler(MailSendingException.class)
+    public ResponseEntity<Map<String, String>> handle(MailSendingException e) {
+        return ResponseEntity
+                .status(e.getStatus())
+                .body(Map.of("error", e.getMessage()));
     }
 }

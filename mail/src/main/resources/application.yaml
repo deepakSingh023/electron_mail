@@ -1,5 +1,4 @@
 spring:
-
   config:
     import: optional:file:.env[.properties]
 
@@ -13,7 +12,12 @@ spring:
     url: ${POSTGRES_URL}
     username: ${POSTGRES_NAME}
     password: ${POSTGRES_PASSWORD}
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    driver-class-name: org.postgresql.Driver
+
+  # Creates/updates tables. Remove if you manage the schema yourself.
+  jpa:
+    hibernate:
+      ddl-auto: update
 
   mail:
     properties:
@@ -28,6 +32,15 @@ cloudflare:
     bucket: ${CLOUDFLARE_R2_BUCKET}
     secret-access-key: ${CLOUDFLARE_R2_SECRET_ACCESS_KEY}
 
-  aws:
-    ses:
-       inbound-bucket: ${AWS_SES_INBOUND_BUCKET}
+aws:
+  region: ap-south-1
+  ses:
+    inbound-bucket: ${AWS_SES_INBOUND_BUCKET}
+    configuration-set: ${AWS_SES_CONFIGURATION_SET}
+  sns:
+    # events topic (bounces etc.) , inbound-mail topic
+    allowed-topic-arns: ${AWS_SES_EVENTS_TOPIC_ARN},${AWS_SNS_INBOUND_TOPIC_ARN}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}

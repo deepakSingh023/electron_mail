@@ -8,9 +8,5 @@ import java.util.Optional;
 public interface RecipientRestrictionRepository
         extends JpaRepository<RecipientRestriction, String> {
 
-    Optional<RecipientRestriction> findByEmailAndActiveTrue(
-            String email
-    );
-
     Optional<RecipientRestriction> findByEmail(String email);
 }

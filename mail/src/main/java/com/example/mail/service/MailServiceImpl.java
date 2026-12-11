@@ -11,6 +11,7 @@ import com.example.mail.repository.MailRepository;
 import com.example.mail.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -27,6 +28,7 @@ public class MailServiceImpl implements MailService {
     private final MailRepository mailRepository;
     private final SesOutboundMailService sesOutboundMailService;
 
+    @Transactional
     @Override
     public void sendMail(SendMail data, String senderId) {
 

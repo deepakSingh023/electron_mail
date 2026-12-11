@@ -38,12 +38,15 @@ public class SnsSignatureVerifier {
             .connectTimeout(Duration.ofSeconds(5))
             .build();
 
-    @Value("${aws.ses.events-topic-arn}")
-    private String expectedTopicArn;
+    /** Comma separated: SES events topic + SES inbound-mail topic. */
+    @Value("#{'${aws.sns.allowed-topic-arns}'.split(',')}")
+    private List<String> allowedTopicArns;
 
     public boolean isValid(JsonNode root) {
         try {
-            if (!expectedTopicArn.equals(text(root, "TopicArn"))) {
+            String topicArn = text(root, "TopicArn");
+            if (allowedTopicArns.stream().map(String::trim).noneMatch(topicArn::equals)) {
+                log.warn("SNS message from unexpected topic {}", topicArn);
                 return false;
             }
 

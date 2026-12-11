@@ -45,6 +45,7 @@ public class Mail {
 
     private String subject;
 
+    @Column(columnDefinition = "TEXT")
     private String content;
 
     @ElementCollection

@@ -11,7 +11,7 @@ import java.time.Instant;
         uniqueConstraints = {
                 @UniqueConstraint(
                         name = "uk_ses_event_sns_message",
-                        columnNames = "snsMessageId"
+                        columnNames = "sns_message_id"
                 )
         }
 )
@@ -26,7 +26,7 @@ public class SesEvent {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Column(nullable = false)
+    @Column(name = "sns_message_id", nullable = false)
     private String snsMessageId;
 
     private String sesMessageId;
